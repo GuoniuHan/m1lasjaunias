@@ -1,0 +1,618 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,color,longtable}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Quartic power series over F5 and a conjecture of Lasjaunias and Yao},pdfauthor={Guo-Niu Han}}
+
+\newcommand{\redtext}[1]{{\color{red}#1}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\FF}[1]{\mathbb{F}(#1)}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\cont}{c}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\ #3&#4\end{smallmatrix}\right)}
+
+\newtheorem{Theorem}{Theorem}[section]
+\newtheorem{Proposition}[Theorem]{Proposition}
+\newtheorem{Lemma}[Theorem]{Lemma}
+\newtheorem{Corollary}[Theorem]{Corollary}
+\newtheorem{Conjecture}[Theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{Definition}[Theorem]{Definition}
+\newtheorem{Example}[Theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{Remark}[Theorem]{Remark}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title{Quartic power series over $\F_5$ and a conjecture of Lasjaunias and Yao}
+
+\author{Guo-Niu Han}
+\address{I.R.M.A., UMR 7501, Universit\'e de Strasbourg et CNRS,
+7 rue Ren\'e-Descartes, F-67084 Strasbourg, France}
+\email{guoniu.han@unistra.fr}
+\thanks{Draft, December 2026. The proofs have not yet been fully checked by the author; this will be done before journal
+submission.}
+
+\date{December 25, 2026}
+
+\keywords{Continued fraction, power series over a finite field, hyperquadratic power series, partial quotients of degree one,
+automatic sequence, transducer, Hankel determinant, Mahler function}
+\subjclass[2020]{Primary 11J70, 11T55; Secondary 11B85, 11C20}
+
+\begin{abstract}
+Lasjaunias and Yao described a large family of hyperquadratic power series over finite fields of odd characteristic whose
+continued fractions have all their partial quotients of degree one, and conjectured that every hyperquadratic power series
+with this property comes from their family by a linear fractional transformation and an affine change of variable. We give
+counterexamples. Over $\F_5$, the four roots of $X^4=(T+1)(T^2+T+1)^2/T$, and those of fifteen similar quartic equations, have all
+their partial quotients of degree one. They do not come from the family of Lasjaunias and Yao: for a hyperquadratic power
+series $\alpha$ of degree at least~$3$, the degree of the determinant of the primitive matrix $M$ in $\alpha^{r}=M(\alpha)$ is an
+invariant of these transformations, equal to $r-1$ in their family and to $3(r-1)/2$ or $5(r-1)/2$ here. The proof that the
+partial quotients have degree one uses a finite transducer that reads the continued fraction of~$\alpha$ and writes it again,
+five partial quotients for each one read; it also shows that the sequence of partial quotients is $5$-automatic. As an
+application, the Hankel determinants of the Mahler products $\prod_{k\ge0}\rho(x^{5^k})$, for the corresponding polynomials
+$\rho\in\Z[x]$, are all prime to~$5$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $p$ be an odd prime, $q$ a power of~$p$, and $\FF q=\F_q((T^{-1}))$ the field of power series in $1/T$ over the finite
+field~$\F_q$. Every irrational $\alpha\in\FF q$ has a continued fraction expansion
+$\alpha=[a_1,a_2,a_3,\dots]$ with partial quotients $a_n\in\F_q[T]$, $\deg a_n\ge1$ for $n\ge2$; we follow the notation
+of~\cite{LY15}. The element $\alpha$ is \emph{hyperquadratic} if it is irrational and satisfies an equation
+$A\alpha^{r+1}+B\alpha^r+C\alpha+D=0$ with $A,B,C,D\in\F_q[T]$ and $r$ a power of~$p$; the set of these elements is denoted
+by~$H(q)$. It contains the quadratic elements ($r=1$) and algebraic elements of arbitrarily large degree. Continued fractions of
+algebraic power series over finite fields go back to Baum and Sweet~\cite{BS76} and to Mills and Robbins~\cite{MR86}; see the
+surveys~\cite{Las00,Sch00} and \cite[Chap.~9]{Tha04}. Most hyperquadratic elements have partial quotients of unbounded degree,
+and those whose partial quotients all have degree one (\emph{flat} power series in the terminology of~\cite{LR02}) are rare: the first examples in odd characteristic, in~$H(p)$ for every prime
+$p\ge5$, were found by Mills and Robbins~\cite{MR86}.
+
+Lasjaunias and Yao~\cite{LY15} showed that these examples belong to a very large family. Following~\cite{Las08}, given $l\ge1$,
+polynomials $a_1,\dots,a_l$ of positive degree and $P,Q\in\F_q[T]$ with $\deg Q<\deg P<r$, there is a unique infinite continued
+fraction $\alpha=[a_1,\dots,a_l,\alpha_{l+1}]\in\FF q$ such that $\alpha^r=P\alpha_{l+1}+Q$, where $\alpha_{l+1}$ is the
+complete quotient. For $a\in\F_q^*$ let
+$$
+P_a=(T^2+a)^{(r-1)/2},\qquad Q_a=a^{-1}\bigl(TP_a-T^r\bigr).
+$$
+The set $E(r,l,a,q)$ consists of the continued fractions $\alpha=[a_1,\dots,a_l,\alpha_{l+1}]$ with
+\begin{equation}\label{eq:LY}
+\alpha^r=\varepsilon_1P_a\,\alpha_{l+1}+\varepsilon_2Q_a,
+\end{equation}
+where $a_i=\lambda_iT+\mu_i$ ($\lambda_i\in\F_q^*$, $\mu_i\in\F_q$) and $\varepsilon_1,\varepsilon_2\in\F_q^*$; its subset
+$E^*(r,l,a,q)$ consists of the elements whose partial quotients all have degree one. Let $E^*(q)$ be the union of the sets
+$E^*(r,l,a,q)$ over $l\ge1$, $a\in\F_q^*$ and $r=p^t$, $t\ge0$ (for $r=1$ these are quadratic). Lasjaunias and Yao gave
+explicit sufficient conditions for $\alpha\in E(r,l,a,q)$ to lie in $E^*(r,l,a,q)$, described the partial quotients, and
+stated the following conjecture at the end of the introduction of~\cite{LY15}.
+
+\begin{Conjecture}[Lasjaunias and Yao {\cite[p.~265]{LY15}}]\label{conj:LY}
+``If $\alpha\in H(q)$ \textup($q$ odd\textup) and if all its partial quotients are of degree~$1$, then there is a linear
+fractional transformation $f(x)=(ax+b)/(cx+d)$, with $(a,b,c,d)\in\F_q[T]^4$ and $ad-bc\in\F_q^*$, and $\beta\in E^*(q)$,
+such that $\alpha(T)=f(\beta(\lambda T+\mu))$ where $(\lambda,\mu)\in\F_q^*\times\F_q$.''
+\end{Conjecture}
+
+Our main result gives counterexamples, in characteristic~$5$ and in degree~$4$. In $\F_5[T,T^{-1}]$ let
+\begin{equation}\label{eq:R}
+\begin{aligned}
+R_1&=\frac{(T+1)(T^2+T+1)^2}{T}, & R_2&=\frac{(T-1)(T^2-T+2)^2}{T},\\
+R_3&=\frac{(T+1)^3(T^2+T+1)^2}{T^3}, & R_4&=\frac{(T-1)^3(T^2-T+2)^2}{T^3}.
+\end{aligned}
+\end{equation}
+
+\begin{Theorem}\label{th:main}
+Let $k\in\{1,2,3,4\}$ and $c\in\F_5^*$. The polynomial $X^4-R_k(cT)$ is irreducible over $\F_q(T)$ for every power~$q$ of~$5$, and
+it has four roots in $\FF5$. Every partial quotient of the continued fraction of each of these roots has degree one, and the
+sequence of the partial quotients is $5$-automatic. Each root $\alpha$ is hyperquadratic: $\alpha^5=R_k(cT)\,\alpha$.
+\end{Theorem}
+
+For instance, the root $\alpha=T+4+T^{-1}+\cdots$ of $X^4=R_1(3T)=(T+2)(T^2+2T+4)^2/T$ has the continued fraction
+$$
+\alpha=[T+4,\ T+1,\ 2T+3,\ 3T+2,\ T+1,\ 3T+3,\ T+1,\ 3T+2,\ 2T+4,\ T+3,\ 2T+2,\ \dots].
+$$
+
+\begin{Theorem}\label{th:counter}
+Let $\alpha$ be a root of $X^4-R_k(cT)$ as in Theorem~\ref{th:main}, and $q$ a power of~$5$. There are no $f$, $\beta\in E^*(q)$,
+$\lambda$, $\mu$ as in Conjecture~\ref{conj:LY} such that $\alpha(T)=f(\beta(\lambda T+\mu))$. Hence Conjecture~\ref{conj:LY} is
+false.
+\end{Theorem}
+
+Hyperquadratic power series of degree four were studied by Bluher and Lasjaunias~\cite{BL06}. The proof of
+Theorem~\ref{th:counter} rests on a simple invariant (Section~\ref{sec:invariant}). If $\alpha$ has degree at
+least~$3$ over $\F_q(T)$ and $\alpha^r=M(\alpha)$ for a matrix $M$ with polynomial entries acting by a linear fractional
+transformation, then $M$ is unique up to a constant once its entries are coprime, and the degree of $\det M$ is unchanged by the
+transformations of Conjecture~\ref{conj:LY}. It equals $r-1$ for the elements of $E(r,l,a,q)$ with $r>1$, and $(2d-4)(r-1)/4$ for the roots of
+$X^4=R_k(cT)$, where $d\in\{5,7\}$ is the degree of the numerator of~$R_k$.
+
+The roots of Theorem~\ref{th:main} are roots of rational functions; for other such roots, for instance the roots
+$(1+x^{-1})^{j/d}$ in $\F_p((x^{-1}))$ with $d\ge3$ prime to~$p$, the continued fraction was made explicit by Bugeaud and the
+author~\cite{BH24}. The proof of Theorem~\ref{th:main} (Section~\ref{sec:transducer}) does not use an explicit formula for the
+partial quotients.
+The equation $\alpha=T^{d-4}\alpha^5/\rho^*$, where $R_k=\rho^*/T^{d-4}$, expresses $\alpha$ through $\alpha^5$, whose continued
+fraction is $[a_1^5,a_2^5,\dots]$. A finite transducer reads $a_1,a_2,\dots$ and writes $a_1,a_2,\dots$ again, five partial
+quotients for each one read; a finite computation (a \emph{certificate}) shows that it never leaves a finite set of states and
+that it writes only polynomials of degree one. For one of the sixteen equations the certificate is small enough to be printed in
+full (Appendix~\ref{app:table}: $21$ states and $41$ pairs), and by a change of variable it covers four of the equations.
+The program \texttt{m1certificate.sage} (in Sage) is available at \url{https://github.com/GuoniuHan/m1lasjaunias}.
+
+Our motivation came from Hankel determinants. For a power series $F=\sum_{m\ge0}f_mx^m$ let
+$H_n(F)=\det(f_{i+j})_{0\le i,j\le n-1}$. For $\rho\in\Z[x]$ with $\rho(0)=1$, the \emph{Mahler product}
+$G=\prod_{j\ge0}\rho(x^{5^j})$ satisfies $G(x)=\rho(x)G(x^5)$, and modulo~$5$ its reduction satisfies $\bar\rho\,\bar G^{\,4}=1$.
+The continued fraction of $\sum_m\bar g_mT^{-m-1}$ controls the Hankel determinants of~$\bar G$, and Theorem~\ref{th:main} gives
+the following corollary (Section~\ref{sec:hankel}).
+
+\begin{Corollary}\label{cor:hankel}
+Let $\rho\in\Z[x]$ with $\rho(0)=1$ and $\rho\equiv B_k(cx)\pmod5$ for some $k\in\{1,2,3,4\}$ and $c\in\{1,2,3,4\}$, where
+$$
+B_1=1+3x+3x^4+x^5,\quad B_2=1+2x+2x^2+x^3+3x^4+x^5,\quad B_3=(1+x)^2B_1,\quad B_4=(1-x)^2B_2 .
+$$
+Then $H_n\bigl(\prod_{j\ge0}\rho(x^{5^j})\bigr)$ is prime to~$5$, hence nonzero, for every $n\ge1$.
+\end{Corollary}
+
+For example, $\rho=1-x-2x^4-2x^5\equiv B_1(3x)$, and the Hankel determinants $H_1,\dots,H_{10}$ of
+$\prod_j\rho(x^{5^j})$ are $1,-1,2,19,264,-1348,-267,-404,5568,768$. The nonvanishing of Hankel determinants of Mahler products, and
+the continued fractions of Mahler functions, are studied for instance in~\cite{Bad19a,BE22,BHWY,HanStern,HanMahler}; in base~$b$
+and characteristic $p=b$ the reduction $\bar G=\bar\rho^{\,-1/(p-1)}$ is always hyperquadratic, which is how the equations
+\eqref{eq:R} arose. They were found by a computer search over polynomials~$\rho$ in~\cite{HanMahler}; up to the change of
+variable $x\mapsto cx$, the polynomials $B_1,\dots,B_4$ are the only polynomials of degree at most~$8$ over $\F_5$ that are not
+squares and for which the search detected no zero among $H_1(\bar G),\dots,H_{100}(\bar G)$ (Remark~\ref{rem:search}).
+
+\section{Continued fractions and linear fractional transformations}\label{sec:prelim}
+
+For $0\ne w\in\FF q$ let $\deg w$ be the largest $k$ with $[T^k]w\ne0$, and $\deg0=-\infty$; the absolute value
+$|w|=q^{\deg w}$ is multiplicative and ultrametric. The \emph{polynomial part} $\fl w\in\F_q[T]$ of $w$ is the sum of its terms
+$c\,T^k$ with $k\ge0$. For an irrational $\alpha$ the complete quotients are $\alpha_1=\alpha$, $\alpha_{n+1}=1/(\alpha_n-a_n)$
+with $a_n=\fl{\alpha_n}$, so that $\alpha_n=a_n+1/\alpha_{n+1}$ and $\deg\alpha_n=\deg a_n$ whenever $\deg a_n\ge1$.
+
+A matrix $M=\mat ABCD$ with entries in $\F_q[T]$ and $\det M\ne0$ acts on $\FF q\cup\{\infty\}$ by $M(w)=(Aw+B)/(Cw+D)$; then
+$(MN)(w)=M(N(w))$, and $\kappa M$ acts like $M$ for $\kappa\in\F_q(T)^*$. The \emph{content} $\cont(M)$ is the monic gcd of the
+entries, and $M$ is \emph{primitive} if $\cont(M)=1$. The group $\GL_2(\F_q[T])$ consists of the matrices with $\det M\in\F_q^*$.
+If $U,V\in\GL_2(\F_q[T])$, then $\cont(UMV)=\cont(M)$, because the entries of $UMV$ are $\F_q[T]$-linear combinations of those of $M$
+and conversely. If $\alpha=[a_1,\dots,a_l,\alpha_{l+1}]$, then $\alpha=C_l(\alpha_{l+1})$ with
+\begin{equation}\label{eq:Cl}
+C_l=\mat{a_1}110\mat{a_2}110\cdots\mat{a_l}110,\qquad \det C_l=(-1)^l .
+\end{equation}
+Let $r$ be a power of~$p$. The map $w\mapsto w^r$ is an injective field endomorphism of $\FF q$, so
+$M(w)^r=M^{(r)}(w^r)$, where $M^{(r)}$ is obtained by raising the entries of $M$ to the power~$r$; moreover
+$\det M^{(r)}=(\det M)^r$. For $\lambda\in\F_q^*$ and $\mu\in\F_q$, the substitution $T\mapsto\lambda T+\mu$ extends to a
+continuous automorphism $\sigma$ of $\FF q$ with $\deg\sigma(w)=\deg w$ (it maps $T^{-1}$ to
+$(\lambda T)^{-1}\sum_{j\ge0}(-\mu/(\lambda T))^j$, and its inverse is $T\mapsto(T-\mu)/\lambda$); it maps $\F_q[T]$ onto
+itself, preserving degrees, and commutes with $w\mapsto w^r$.
+
+\section{An invariant of hyperquadratic power series}\label{sec:invariant}
+
+\begin{Lemma}\label{lem:unique}
+Let $\alpha\in\FF q$ be algebraic of degree at least~$3$ over $\F_q(T)$, $r$ a power of~$p$, and $M$, $M'$ primitive matrices
+with entries in $\F_q[T]$ and nonzero determinants, such that $\alpha^r=M(\alpha)=M'(\alpha)$. Then $M'=\kappa M$ with
+$\kappa\in\F_q^*$.
+\end{Lemma}
+
+\begin{proof}
+Write $M=\mat ABCD$ and $M'=\mat{A'}{B'}{C'}{D'}$. The denominators $C\alpha+D$ and $C'\alpha+D'$ are nonzero, since $\alpha$ is
+irrational and $(C,D)\ne(0,0)$. So $(A\alpha+B)(C'\alpha+D')-(A'\alpha+B')(C\alpha+D)=0$. This is a polynomial of degree at
+most~$2$ in~$\alpha$ with coefficients in $\F_q[T]$, so all its coefficients vanish, and $M(t)=M'(t)$ in the field of rational
+functions $\F_q(T)(t)$ of an indeterminate~$t$. Let $N=\operatorname{adj}(M)M'$; then $N(t)=M^{-1}(M'(t))=t$, so writing
+$N=\mat{n_1}{n_2}{n_3}{n_4}$ we get $n_1t+n_2=n_3t^2+n_4t$, that is $n_2=n_3=0$ and $n_1=n_4$. Hence
+$M'=(\det M)^{-1}MN=\kappa M$ with $\kappa=n_1/\det M\in\F_q(T)^*$. Write $\kappa=u/v$ with coprime $u,v\in\F_q[T]$; then
+$vM'=uM$, and taking contents, $v=u$ up to a constant. So $\kappa\in\F_q^*$.
+\end{proof}
+
+\begin{Definition}\label{def:D}
+Let $\alpha\in\FF q$ be algebraic of degree at least $3$ over $\F_q(T)$, and $r$ a power of $p$ such that $\alpha^r=M(\alpha)$
+for some matrix $M$ with entries in $\F_q[T]$ and $\det M\ne0$. Dividing $M$ by its content we may assume $M$ primitive, and we put
+$D_r(\alpha)=\deg\det M$. By Lemma~\ref{lem:unique}, $D_r(\alpha)$ does not depend on the choice of~$M$.
+\end{Definition}
+
+\begin{Lemma}\label{lem:invariance}
+Let $\alpha$ and $r$ be as in Definition~\ref{def:D}.
+\begin{enumerate}
+\item[(a)] If $F\in\GL_2(\F_q[T])$, then $F(\alpha)$ has the same degree as $\alpha$ over $\F_q(T)$, and $D_r(F(\alpha))=D_r(\alpha)$.
+\item[(b)] If $\sigma$ is the automorphism $T\mapsto\lambda T+\mu$ of Section~\ref{sec:prelim}, then $\sigma(\alpha)$ has the same
+degree as~$\alpha$, and $D_r(\sigma(\alpha))=D_r(\alpha)$.
+\end{enumerate}
+\end{Lemma}
+
+\begin{proof}
+(a) As $F$ and $F^{-1}$ are invertible linear fractional transformations over $\F_q(T)$, $\F_q(T)(F(\alpha))=\F_q(T)(\alpha)$. Let
+$\gamma=F(\alpha)$ and let $M$ be primitive with $\alpha^r=M(\alpha)$. Then $\alpha=F^{-1}(\gamma)$ and
+$\gamma^r=F^{(r)}(\alpha^r)=F^{(r)}(M(\alpha))=X(\gamma)$ with $X=F^{(r)}MF^{-1}$. The matrices $F^{(r)}$ and $F^{-1}$ belong to
+$\GL_2(\F_q[T])$, so $\cont(X)=\cont(M)=1$, and $\det X=(\det F)^{r-1}\det M$ has the degree of $\det M$.
+
+(b) The automorphism $\sigma$ maps $\F_q(T)$ onto itself, so $\sigma(\alpha)$ has the same degree as~$\alpha$. Applying $\sigma$
+to $\alpha^r=M(\alpha)$ gives $\sigma(\alpha)^r=\sigma(M)(\sigma(\alpha))$, where $\sigma(M)$ is obtained by applying $\sigma$ to
+the entries. It is primitive, as $\sigma$ is a ring automorphism of $\F_q[T]$, and $\det\sigma(M)=\sigma(\det M)$ has the degree
+of $\det M$.
+\end{proof}
+
+\begin{Lemma}\label{lem:LYdeg}
+Let $r=p^t$ with $t\ge1$, and let $\beta\in E(r,l,a,q)$ have degree at least~$3$ over $\F_q(T)$. Then $D_r(\beta)=r-1$.
+\end{Lemma}
+
+\begin{proof}
+By~\eqref{eq:Cl}, $\beta=C_l(\beta_{l+1})$, so $\beta_{l+1}=\operatorname{adj}(C_l)(\beta)$ (the adjugate is $\pm C_l^{-1}$). By
+\eqref{eq:LY}, $\beta^r=N(\beta_{l+1})$ with $N=\mat{\varepsilon_1P_a}{\varepsilon_2Q_a}01$, hence $\beta^r=X(\beta)$ with
+$X=N\operatorname{adj}(C_l)$. The matrix $N$ is primitive (one entry is~$1$) and $\operatorname{adj}(C_l)\in\GL_2(\F_q[T])$, so
+$X$ is primitive, and $\det X=\pm\varepsilon_1P_a$ has degree $\deg P_a=r-1$.
+\end{proof}
+
+\begin{Proposition}\label{prop:Dalpha}
+Let $\rho^*\in\F_5[T]$ have degree~$d\ge4$ with $\rho^*(0)\ne0$, let $R=\rho^*/T^{d-4}$, and suppose that $X^4-R$ is irreducible over
+$\F_q(T)$, $q$ a power of~$5$. Let $\alpha\in\FF q$ with $\alpha^4=R$. Then, for every $r=5^t$ with $t\ge1$,
+$D_r(\alpha)=(2d-4)(r-1)/4$.
+\end{Proposition}
+
+\begin{proof}
+The element $\alpha$ has degree $4\ge3$. Let $e=(r-1)/4$, an integer. Then $\alpha^r=\alpha\,(\alpha^4)^e=\rho^{*e}\alpha/T^{(d-4)e}$,
+so $\alpha^r=M(\alpha)$ with $M=\mat{\rho^{*e}}00{T^{(d-4)e}}$. As $\rho^*(0)\ne0$, $\rho^*$ is prime to~$T$, so $M$ is
+primitive, and $\deg\det M=de+(d-4)e=(2d-4)(r-1)/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:counter}]
+Let $\alpha$ be a root of $X^4-R_k(cT)$. Write $R_k(cT)=\rho^*/T^{d-4}$ with $\rho^*\in\F_5[T]$, $\rho^*(0)\ne0$: by
+\eqref{eq:R}, $d=5$ for $k=1,2$ and $d=7$ for $k=3,4$. By Theorem~\ref{th:main}, $X^4-R_k(cT)$ is irreducible over $\F_q(T)$, so
+by Proposition~\ref{prop:Dalpha}, $D_r(\alpha)=(2d-4)(r-1)/4$ for every $r=5^t$, $t\ge1$.
+Suppose that $\alpha(T)=f(\beta(\lambda T+\mu))$ with $f$, $\beta$, $\lambda$, $\mu$ as in Conjecture~\ref{conj:LY}, and let
+$\beta\in E^*(r,l,a,q)$. By Lemma~\ref{lem:invariance}, $\beta$ has degree~$4$, like $\alpha$. If $r=1$, the elements of
+$E(1,l,a,q)$ are quadratic, a contradiction. So $r=5^t$ with $t\ge1$, and Lemmas~\ref{lem:invariance} and~\ref{lem:LYdeg} give
+$D_r(\alpha)=D_r(\beta)=r-1$. Hence $(2d-4)(r-1)/4=r-1$, that is $d=4$, a contradiction.
+\end{proof}
+
+\begin{Remark}\label{rem:general}
+The same argument applies to any $\alpha$ with $\alpha^{p-1}=\rho^*/T^{d-p+1}$, $\deg\rho^*=d\ge p-1$, $\rho^*(0)\ne0$, of degree at least~$3$:
+for every $r=p^t$ with $t\ge1$, $\alpha^r=\alpha\,(\alpha^{p-1})^{(r-1)/(p-1)}$ gives $D_r(\alpha)=(2d-p+1)(r-1)/(p-1)$, which differs from $r-1$
+unless $d=p-1$. Such an $\alpha$ with all partial quotients of degree one and
+$d\ne p-1$ would be another counterexample. The invariant $D_r$ also shows that the four roots of \eqref{eq:R} for $k=1,2$ are not
+related to those for $k=3,4$ by the transformations of Conjecture~\ref{conj:LY}, since $D_5=6$ in the first case and $D_5=10$
+in the second.
+\end{Remark}
+
+\section{The transducer, and the proof of Theorem~\ref{th:main}}\label{sec:transducer}
+
+In this section $K=\F_5$ and $\FF5=K((T^{-1}))$. For $B\in K[x]$ with $B(0)=1$ and $\deg B=d$ let
+$$
+B^*(T)=T^dB(1/T),\qquad R_B=T^4B(1/T)=\frac{B^*(T)}{T^{d-4}} .
+$$
+For the polynomials $B_1,\dots,B_4$ of Corollary~\ref{cor:hankel} one checks that $R_{B_k}=R_k$ as in~\eqref{eq:R}, and that
+$R_{B(c\,\cdot)}(T)=R_B(T/c)$ for $c\in K^*$ (as $c^4=1$); so the sixteen equations of Theorem~\ref{th:main} are the equations
+$X^4=R_B$ for the sixteen polynomials $B=B_k(cx)$.
+
+\subsection{The equation}
+
+\begin{Lemma}\label{lem:eq}
+Let $B=B_k(cx)$ with $k\in\{1,2,3,4\}$, $c\in K^*$, and $d=\deg B$.
+\begin{enumerate}
+\item[(a)] $X^4-R_B$ is irreducible over $\F_q(T)$ for every power $q$ of~$5$.
+\item[(b)] Let $\bar G=\prod_{j\ge0}B(x^{5^j})\in K[[x]]$. Then $B\bar G^{\,4}=1$, and $\alpha_B=T/\bar G(1/T)=T+\cdots$ satisfies
+$\alpha_B^4=R_B$. The four roots of $X^4-R_B$ in $\FF5$ are $\varepsilon\alpha_B$, $\varepsilon\in K^*$, and the partial
+quotients of $\varepsilon\alpha_B$ are $\varepsilon a_1,\varepsilon^{-1}a_2,\varepsilon a_3,\dots$, where $\alpha_B=[a_1,a_2,\dots]$.
+\item[(c)] For $c\in K^*$, $\alpha_{B(c\,\cdot)}(T)=c\,\alpha_B(T/c)$; the $n$-th partial quotient of $\alpha_{B(c\,\cdot)}$ is
+$c^{\pm1}a_n(T/c)$. In particular the degrees of the partial quotients do not depend on~$c$.
+\item[(d)] $\alpha_B=M_0(\alpha_B^5)$ with $M_0=\mat{T^{d-4}}00{B^*}$.
+\item[(e)] For every $n\ge1$, $\alpha_n^5=a_n^5+1/\alpha_{n+1}^5$ and $\fl{\alpha_n^5}=a_n^5$; if $a_n=\lambda T+\mu$, then
+$a_n^5=\lambda T^5+\mu$.
+\end{enumerate}
+\end{Lemma}
+
+\begin{proof}
+(a) By \eqref{eq:R}, $R_B$ is a constant times $\ell^e\,Q^2/T^e$ with $e\in\{1,3\}$, $\ell$ of degree~$1$ prime to~$T$; so $T$ has an
+odd exponent in $R_B$, and $R_B$ is not a square in $\F_q(T)$. As $-4=1$ in~$K$, the set $-4\F_q(T)^4$ consists of squares. By
+Capelli's theorem~\cite[Chap.~VI, Thm.~9.1]{Lang}, $X^4-R_B$ is irreducible.
+(b) In characteristic~$5$, $\bar G(x^5)=\bar G(x)^5$, and $\bar G(x)=B(x)\bar G(x^5)$; as $\bar G(0)=1$, $B\bar G^4=1$. Hence
+$\alpha_B^4=T^4/\bar G(1/T)^4=T^4B(1/T)=R_B$. The other roots are $\varepsilon\alpha_B$ with $\varepsilon^4=1$, and every
+$\varepsilon\in K^*$ satisfies $\varepsilon^4=1$. If $w=b_1+1/w_2$, then $\varepsilon w=\varepsilon b_1+1/(\varepsilon^{-1}w_2)$,
+which gives the partial quotients of $\varepsilon\alpha_B$ by induction.
+(c) Since $c^{5^j}=c$, $\prod_jB(cx^{5^j})=\bar G(cx)$, so $\alpha_{B(c\,\cdot)}(T)=T/\bar G(c/T)=c\,\alpha_B(T/c)$. The substitution
+$T\mapsto T/c$ is an automorphism of $\FF5$ preserving degrees and polynomial parts, and multiplication by $c$ acts as in~(b).
+(d) $\alpha_B^5=\alpha_B\,R_B=\alpha_BB^*/T^{d-4}$.
+(e) Raise $\alpha_n=a_n+1/\alpha_{n+1}$ to the fifth power. As $c^5=c$ for $c\in K$, $(\sum_jc_jT^j)^5=\sum_jc_jT^{5j}$, so
+$w\mapsto w^5$ maps polynomial parts to polynomial parts.
+\end{proof}
+
+\subsection{The transducer}
+
+A \emph{state} is a matrix $M=\mat UVWY$ with entries in $K[T]$ and $\det M\ne0$, up to a factor in $K(T)^*$ (in computations
+we divide by the content and normalize a leading coefficient). A \emph{letter} is a polynomial $\lambda T+\mu$ with
+$\lambda\in K^*$, $\mu\in K$. \emph{Reading} the letter~$a$ replaces $M$ by $M\mat{a^5}110$. The state $M$ \emph{can write} if
+\begin{equation}\label{eq:write}
+W\ne0,\qquad \deg Y\ne\deg W+5,\qquad \deg(UY-VW)<\deg W+\max(\deg W+5,\deg Y);
+\end{equation}
+it then writes $b=U\operatorname{div}W$ (the quotient of the Euclidean division of $U$ by $W$) and becomes
+$\mat01{1}{-b}M=\mat WY{U-bW}{V-bY}$. These conditions do not depend on the factor in $K(T)^*$. For a state $M$ and a letter $a$,
+let $\delta(M,a)$ be the state obtained by reading~$a$ and then writing as long as~\eqref{eq:write} holds, and $\omega(M,a)$ the
+word of the polynomials written. These are formal operations on polynomials.
+
+\begin{Lemma}\label{lem:write}
+If $M$ satisfies~\eqref{eq:write} and $w\in\FF5$ has degree~$5$, then $\fl{M(w)}=U\operatorname{div}W$.
+\end{Lemma}
+
+\begin{proof}
+As $\deg Y\ne\deg W+5$, $\deg(Ww+Y)=\max(\deg W+5,\deg Y)$. Hence $M(w)-U/W=(VW-UY)/(W(Ww+Y))$ has negative degree, and
+$\fl{M(w)}=\fl{U/W}=U\operatorname{div}W$.
+\end{proof}
+
+Fix $B=B_k(cx)$, write $\alpha=\alpha_B=[a_1,a_2,\dots]$ with complete quotients $\alpha_n$, and let $s_1=M_0$ (Lemma~\ref{lem:eq}(d)).
+As long as $a_1,\dots,a_i$ are letters, put $s_{i+1}=\delta(s_i,a_i)$. So the transducer reads the partial quotients of~$\alpha$.
+
+\begin{Lemma}\label{lem:run}
+Let $i\ge1$, and suppose that $a_1,\dots,a_{i+1}$ are letters. Let $o-1$ be the length of the word
+$\omega(s_1,a_1)\,\omega(s_2,a_2)\cdots\omega(s_i,a_i)$. Then this word is $a_1a_2\cdots a_{o-1}$, and
+$\alpha_o=s_{i+1}(\alpha_{i+1}^5)$.
+\end{Lemma}
+
+\begin{proof}
+We also allow $i=0$: the word is empty, $o=1$, and $\alpha_1=s_1(\alpha_1^5)$ by Lemma~\ref{lem:eq}(d). Suppose the statement true
+for $i-1$, so that $\alpha_{o'}=s_i(\alpha_i^5)$, where $o'-1$ is the length of the word written before reading $a_i$. By
+Lemma~\ref{lem:eq}(e), $\alpha_i^5=a_i^5+1/\alpha_{i+1}^5$, so $\alpha_{o'}=M(\alpha_{i+1}^5)$, where $M$ is obtained from $s_i$ by
+reading~$a_i$. As $a_{i+1}$ is a letter, $\deg\alpha_{i+1}^5=5$. If $M$ can write, Lemma~\ref{lem:write} shows that the polynomial
+written is $\fl{\alpha_{o'}}=a_{o'}$, and the new state $M'$ satisfies $M'(\alpha_{i+1}^5)=1/(\alpha_{o'}-a_{o'})=\alpha_{o'+1}$. Repeating
+this as long as the state can write gives the statement for~$i$.
+\end{proof}
+
+\subsection{The certificate}
+
+For each of the sixteen polynomials~$B$, a program computes a finite set $\mathcal P$ of pairs $(M,a)$, where $M$ is a state and
+$a$ a letter, and a map $\varphi$ from a finite set of states to itself, and checks the following conditions.
+\begin{enumerate}
+\item[(C0)] $(M_0,a_1)\in\mathcal P$, $\varphi(M_0)=M_0$, and $\deg a_1=\deg a_2=1$.
+\item[(C1)] For every $(M,a)\in\mathcal P$, the word $\omega(M,a)=w_0w_1w_2w_3w_4$ has exactly five polynomials, all letters.
+\item[(C2)] For every $(M,a)\in\mathcal P$, with $t_0=\varphi(M)$ and $t_{m+1}=\delta(t_m,w_m)$ for $0\le m\le4$: the pairs
+$(t_m,w_m)$, $0\le m\le4$, are in~$\mathcal P$, and $t_5=\varphi\bigl(\delta(M,a)\bigr)$.
+\end{enumerate}
+The map $\varphi$ is read off a run of the transducer, $\varphi(s_i)=s_{5i-4}$, and $\mathcal P$ is the closure of
+$\{(M_0,a_1)\}$ under~(C2); but (C0)--(C2) are checked, not assumed. The first part of (C0) is computed from the power series
+$\bar G$: writing $\bar G=1+g_1x+g_2x^2+\cdots$, we have $\alpha=T/\bar G(1/T)=T-g_1+(g_1^2-g_2)T^{-1}+\cdots$, so
+$a_1=T-g_1$, and $\deg a_2=1$ if and only if $g_2\ne g_1^2$; here $g_j$ is the coefficient of $x^j$ in $B$ for $j\le4$.
+
+\begin{Proposition}\label{prop:cert}
+If (C0)--(C2) hold, then every partial quotient of $\alpha_B$ has degree one. Moreover, the pairs $e_n=(s_n,a_n)$ belong
+to~$\mathcal P$, and for every $j\ge1$ and $0\le m\le4$, $e_{5j-4+m}=(t_m,w_m)$, where $(t_m,w_m)$ is computed from the pair $e_j$
+as in~(C2).
+\end{Proposition}
+
+\begin{proof}
+We prove by induction on $i\ge1$ the statement $\mathcal S(i)$: the polynomials $a_1,\dots,a_{5i}$ are letters, and for every
+$j\le i$, $(s_j,a_j)\in\mathcal P$ and $s_{5j-4}=\varphi(s_j)$.
+
+For $i=1$: $(s_1,a_1)=(M_0,a_1)\in\mathcal P$ and $\varphi(s_1)=s_1$ by (C0). As $a_1,a_2$ are letters, Lemma~\ref{lem:run}
+(with $i=1$) shows that $\omega(s_1,a_1)=a_1\cdots a_{o-1}$; by (C1) this word has five letters, so $a_1,\dots,a_5$ are letters.
+
+Suppose $\mathcal S(i)$. Every $j\le i$ has $(s_j,a_j)\in\mathcal P$, so by (C1) each word $\omega(s_j,a_j)$ has length~$5$, and
+Lemma~\ref{lem:run} (applicable as $a_{j+1}$ is a letter, $j+1\le5i$) gives
+\begin{equation}\label{eq:block}
+\omega(s_j,a_j)=a_{5j-4}a_{5j-3}\cdots a_{5j}\qquad(1\le j\le i).
+\end{equation}
+Let $j\le i$ and consider (C2) for the pair $(s_j,a_j)$. Then $t_0=\varphi(s_j)=s_{5j-4}$ and $w_m=a_{5j-4+m}$ by~\eqref{eq:block}.
+By induction on $m$, $t_m=s_{5j-4+m}$, since $t_{m+1}=\delta(s_{5j-4+m},a_{5j-4+m})=s_{5j-3+m}$, where $a_{5j-4+m}$ is a letter. So
+(C2) gives $(s_{5j-4+m},a_{5j-4+m})\in\mathcal P$ for $0\le m\le4$, and, for $j=i$, $s_{5i+1}=t_5=\varphi(\delta(s_i,a_i))=\varphi(s_{i+1})$.
+Write $i+1=5j-4+m$ with $j\ge1$ and $0\le m\le4$; then $j\le i$, so $(s_{i+1},a_{i+1})\in\mathcal P$. Finally $a_{i+2}$ is a letter
+($i+2\le5i$), so Lemma~\ref{lem:run} applies to $i+1$; the words $\omega(s_j,a_j)$, $j\le i+1$, have length~$5$ and consist of
+letters by (C1), so $a_1,\dots,a_{5i+5}$ are letters. This proves $\mathcal S(i+1)$.
+
+Hence every $a_n$ is a letter and $e_n\in\mathcal P$ for every~$n$; the relation $e_{5j-4+m}=(t_m,w_m)$ was shown in the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Irreducibility is Lemma~\ref{lem:eq}(a), the four roots are given by Lemma~\ref{lem:eq}(b), and the last assertion is
+Lemma~\ref{lem:eq}(d) (with $R_k(cT)=R_{B_k(c^{-1}\cdot)}$). By Lemma~\ref{lem:eq}(b) and~(c), it suffices to prove that the
+partial quotients of $\alpha_B$ have degree one for one $c$ for each~$k$. The program \texttt{m1certificate.sage} computes $\mathcal P$
+and $\varphi$ and checks (C0)--(C2) for all sixteen polynomials $B=B_k(cx)$ (Table~\ref{tab:sizes}); for $B=B_1(2x)$ the data are
+printed in Appendix~\ref{app:table}, where (C0)--(C2) can be checked by hand. Proposition~\ref{prop:cert} gives the degrees.
+
+By Proposition~\ref{prop:cert}, the sequence $e_1e_2e_3\cdots$ satisfies $e_1e_2e_3\cdots=\mu(e_1)\mu(e_2)\mu(e_3)\cdots$, where
+$\mu$ is the $5$-uniform morphism on the finite alphabet~$\mathcal P$ defined by $\mu(M,a)=(t_0,w_0)(t_1,w_1)\cdots(t_4,w_4)$; as
+$\mu(e_1)$ begins with $e_1$, the sequence $(e_n)$ is the fixed point of~$\mu$ beginning with~$e_1$, and $a_n$ is the second
+component of $e_n$. By Cobham's theorem~\cite{Cob72} (see \cite[Section~6.3]{AS03}), $(a_n)_{n\ge1}$ is $5$-automatic. By
+Lemma~\ref{lem:eq}(b),(c), so is the sequence of partial quotients of every root of $X^4-R_k(cT)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c|cccc}
+ & $c=1$ & $c=2$ & $c=3$ & $c=4$\\ \hline
+$B_1(cx)$ & $25$, $45$ & $21$, $41$ & $21$, $41$ & $25$, $45$\\
+$B_2(cx)$ & $97$, $233$ & $97$, $233$ & $97$, $233$ & $97$, $233$\\
+$B_3(cx)$ & $25$, $45$ & $21$, $41$ & $21$, $41$ & $25$, $45$\\
+$B_4(cx)$ & $97$, $233$ & $97$, $233$ & $97$, $233$ & $97$, $233$
+\end{tabular}
+\caption{The number of states and the number of pairs in $\mathcal P$, for the sixteen polynomials $B_k(cx)$.}\label{tab:sizes}
+\end{table}
+
+\begin{Example}\label{ex:first}
+Let $B=B_1(2x)=1+x+3x^4+2x^5$, so that $B^*=T^5+T^4+3T+2$, $d=5$, and $M_0=\mat T00{B^*}$. Here $g_1=1$, $g_2=0$, so $a_1=T+4$ and
+$g_1^2-g_2=1\ne0$. Reading $a_1$ ($a_1^5=T^5+4$) gives $\mat{T^6+4T}{T}{B^*}0$. This state can write: $W=B^*$, $Y=0$ and
+$\deg\det=6<5+10$. As $T^6+4T=(T+4)B^*+(T^4+2T^2+2)$, it writes $T+4$ and becomes $\mat{B^*}0{T^4+2T^2+2}T$. This state can write
+($\deg Y=1\ne9$, $6<4+9$); as $B^*=(T+1)(T^4+2T^2+2)+3T^3+3T^2+T$, it writes $T+1$ and becomes
+$\mat{T^4+2T^2+2}{T}{3T^3+3T^2+T}{4T^2+4T}$. Continuing, the state writes $2T+3$, $3T+2$, $T+1$ and then stops: this is the first
+line of Table~\ref{tab:pairs}, $\omega(M_0,T+4)=(T+4,\,T+1,\,2T+3,\,3T+2,\,T+1)$, and the new state is $S_1$ of
+Table~\ref{tab:states}.
+\end{Example}
+
+\section{Hankel determinants}\label{sec:hankel}
+
+For a power series $F=\sum_{m\ge0}f_mx^m$ over a field $L$ let $\hat F=\sum_{m\ge0}f_mT^{-m-1}\in L((T^{-1}))$. If $\hat F$ is
+irrational, write $1/\hat F=[a_1,a_2,\dots]$ and $s_j=\deg a_1+\cdots+\deg a_j$ ($s_0=0$).
+
+\begin{Lemma}\label{lem:hankel}
+Let $F\in L[[x]]$ with $\hat F$ irrational. Then $H_n(F)\ne0$ if and only if $n$ is one of the~$s_j$. In particular all
+$H_n(F)$, $n\ge1$, are nonzero if and only if all partial quotients of $1/\hat F$ have degree one.
+\end{Lemma}
+
+This is classical; see \cite[Thm.~2.1]{Han16} for the equivalent statement in terms of Hankel continued fractions. For
+completeness we recall the short argument. Let
+$p_j/q_j$ be the convergents of $\hat F=[0,a_1,a_2,\dots]$, so that $\deg q_j=s_j$ and $|q_j\hat F-p_j|=|T|^{-s_{j+1}}$. A
+nonzero polynomial $Q$ with $\deg Q<s_{j+1}$ satisfies $|Q\hat F-P|\ge|T|^{-s_{j+1}}$ for every polynomial~$P$ (write
+$Q=uq_j+vq_{j+1}$, $P=up_j+vp_{j+1}$; if $v\ne0$ then $\deg(uq_j)=\deg(vq_{j+1})$ and $|u(q_j\hat F-p_j)|$ dominates). On the
+other hand $H_n(F)=0$ if and only if some nonzero $Q$ with $\deg Q<n$ satisfies $|Q\hat F-\fl{Q\hat F}|\le|T|^{-n-1}$, since the
+coefficient of $T^{-i-1}$ in $Q\hat F$ is $\sum_mQ_mf_{m+i}$. If $s_j<n\le s_{j+1}$, such a $Q$ exists if and only if
+$n<s_{j+1}$ (take $Q=q_j$).
+
+\begin{proof}[Proof of Corollary~\ref{cor:hankel}]
+Let $G=\prod_{j\ge0}\rho(x^{5^j})$ and $B=\bar\rho=B_k(cx)$. Then $\bar G=\prod_jB(x^{5^j})$, and $\hat{\bar G}=T^{-1}\bar G(1/T)=1/\alpha_B$,
+which is irrational by Lemma~\ref{lem:eq}(a). By Theorem~\ref{th:main} all partial quotients of $\alpha_B$ have degree one, so
+$H_n(\bar G)\ne0$ for every $n\ge1$ by Lemma~\ref{lem:hankel}. As $H_n(G)\bmod5=H_n(\bar G)$, $5\nmid H_n(G)$.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{Remark}\label{rem:search}
+\emph{How the equations were found.} In~\cite{HanMahler} we searched for polynomials $\rho\in\Z[x]$ for which all Hankel
+determinants of $\prod_j\rho(x^{b^j})$ are nonzero, for the bases $b=2,3,5$. In base $b=5$, when $\bar\rho$ is a square,
+$\bar G=\bar\rho^{-1/4}$ is quadratic or rational, and its continued fraction is ultimately periodic or finite. Among the polynomials of that
+search, the sixteen classes $B_k(cx)$ are the classes of $\rho$ modulo~$5$, with $\bar\rho$ not a square, for which no Hankel determinant
+$H_n$, $n\le2000$, was divisible by~$5$. A separate exhaustive computation runs over all $B\in\F_5[x]$
+with $B(0)=1$, $1\le\deg B\le8$ and $B$ not a square, up to $x\mapsto cx$ ($97660$ classes). It finds that $H_1(\bar G),\dots,H_{100}(\bar G)$,
+with $\bar G=\prod_jB(x^{5^j})$, are all nonzero only for the four classes of $B_1,\dots,B_4$; there is no example of degree $6$ or~$8$.
+This is only a numerical observation.
+\end{Remark}
+
+\begin{Remark}
+\emph{Automaticity.} Lasjaunias and Yao~\cite{LY16} showed that the sequences of leading coefficients of the partial quotients
+of several families of hyperquadratic continued fractions are automatic, and asked whether this holds for every element
+of~$H(q)$. For the elements of Theorem~\ref{th:main} the whole sequence of partial quotients is $5$-automatic.
+\end{Remark}
+
+\begin{Remark}
+\emph{Other characteristics.} For a prime $p$ and $\rho\in\Z[x]$, the reduction modulo $p$ of $\prod_j\rho(x^{p^j})$ is
+$\bar\rho^{\,-1/(p-1)}$, and $\alpha=T\bar\rho(1/T)^{1/(p-1)}$ satisfies $\alpha^{p-1}=\rho^*/T^{d-p+1}$. By
+Remark~\ref{rem:general}, any such $\alpha$ of degree at least $3$, with $d>p-1$ and all partial quotients of degree one,
+is again a counterexample to Conjecture~\ref{conj:LY}. We do not know whether such examples exist for a prime $p\ge7$;
+for $p=3$, $\bar\rho^{-1/2}$ is quadratic.
+\end{Remark}
+
+\section*{Use of AI}
+The questions studied in this paper were raised by the author.
+The AI assistant Claude (Anthropic) was used extensively, under the author's direction: to explore proof strategies, to find and to write
+first versions of the results and of their proofs, to write the programs, and to edit the text.
+
+\appendix
+\section{The certificate for \texorpdfstring{$B=B_1(2x)$}{B = B1(2x)}}\label{app:table}
+
+Here $B=1+x+3x^4+2x^5$, $B^*=T^5+T^4+3T+2$, $M_0=S_0=\mat T00{B^*}$, $a_1=T+4$, and $\alpha_B^4=R_1(3T)=(T+2)(T^2+2T+4)^2/T$. Table~\ref{tab:states} lists the $21$ states $S_i=\mat UVWY$ (normalized) and
+the map~$\varphi$; Table~\ref{tab:pairs} lists the $41$ pairs $(S,a)\in\mathcal P$, the word $\omega(S,a)$ and the state
+$\delta(S,a)$. Condition (C1) can be read on Table~\ref{tab:pairs}. Condition (C2) is bookkeeping on the two tables: for each pair
+$(S,a)$, start from $t_0=\varphi(S)$, follow the five letters of $\omega(S,a)$ through the column $\delta$, check that each pair met is
+in the table, and that the final state is $\varphi(\delta(S,a))$. For instance, for the pair $(S_0,T+4)$: $t_0=S_0$, and the
+letters $T+4$, $T+1$, $2T+3$, $3T+2$, $T+1$ lead through the pairs $1,2,3,4,5$ to $S_1,S_2,S_3,S_4,S_5$, and $\varphi(\delta(S_0,T+4))=
+\varphi(S_1)=S_5$. Each entry of the columns $\omega$ and $\delta$ is one matrix product and at most six Euclidean divisions in
+$\F_5[T]$, as in Example~\ref{ex:first}; the command \texttt{sage m1certificate.sage appendix} prints the tables and checks (C0)--(C2) from them.
+
+{\small
+\begin{longtable}{c|cccc|c}
+\caption{The states $S_i=\mat UVWY$ and $\varphi(S_i)$, for $B=B_1(2x)$.}\label{tab:states}\\
+state & $U$ & $V$ & $W$ & $Y$ & $\varphi$\\ \hline
+\endfirsthead
+state & $U$ & $V$ & $W$ & $Y$ & $\varphi$\\ \hline
+\endhead
+$S_{0}$ & $T$ & $0$ & $0$ & $T^{5}+T^{4}+3T+2$ & $S_{0}$\\
+$S_{1}$ & $T+1$ & $4T^{4}+T^{3}+2T^{2}+T$ & $1$ & $T^{5}+4T^{3}+2T^{2}+3T$ & $S_{5}$\\
+$S_{2}$ & $T$ & $T^{4}+3T^{3}+2T^{2}+3T$ & $1$ & $4T^{5}+4T^{4}+T^{3}+3T^{2}+4T+1$ & $S_{7}$\\
+$S_{3}$ & $2T+2$ & $4T^{4}+T^{3}+2T^{2}+4T+3$ & $1$ & $3T^{5}+2T^{3}+T^{2}+4T+4$ & $S_{4}$\\
+$S_{4}$ & $T+1$ & $4T^{4}+T^{3}+2T^{2}+2T+1$ & $1$ & $T^{5}+4T^{3}+2T^{2}+3T+1$ & $S_{5}$\\
+$S_{5}$ & $2T+2$ & $4T^{4}+T^{3}+2T^{2}+2T+1$ & $1$ & $3T^{5}+2T^{3}+T^{2}+4T+3$ & $S_{4}$\\
+$S_{6}$ & $T$ & $4T^{4}+3T^{2}+4T+3$ & $0$ & $T^{5}+T^{4}+3T+2$ & $S_{11}$\\
+$S_{7}$ & $T+2$ & $T^{4}+3T^{2}+T+4$ & $1$ & $4T^{5}+T^{4}+4T^{3}+2T^{2}+T+2$ & $S_{2}$\\
+$S_{8}$ & $2T+2$ & $2T^{4}+3T^{3}+2T^{2}+3$ & $1$ & $3T^{5}+T^{3}+3T^{2}+2T+4$ & $S_{16}$\\
+$S_{9}$ & $T+2$ & $4T^{4}+2T^{3}+4T^{2}+4$ & $0$ & $T^{5}+4T^{4}+2T^{3}+T^{2}+T$ & $S_{9}$\\
+$S_{10}$ & $T+1$ & $4T^{4}+T^{3}+2T^{2}+3T+2$ & $1$ & $T^{5}+4T^{3}+2T^{2}+3T+2$ & $S_{5}$\\
+$S_{11}$ & $T$ & $4T^{4}+3T^{2}+3$ & $0$ & $T^{5}+T^{4}+3T+2$ & $S_{11}$\\
+$S_{12}$ & $T+2$ & $4T^{4}+2T^{3}+4T^{2}+T+1$ & $0$ & $T^{5}+4T^{4}+2T^{3}+T^{2}+T$ & $S_{9}$\\
+$S_{13}$ & $2T+2$ & $2T^{4}+3T^{3}+2T^{2}+T+4$ & $1$ & $3T^{5}+T^{3}+3T^{2}+2T+2$ & $S_{16}$\\
+$S_{14}$ & $4T+4$ & $2T^{4}+3T^{3}+2T^{2}+2T$ & $1$ & $4T^{5}+3T^{3}+4T^{2}+T$ & $S_{15}$\\
+$S_{15}$ & $2T+2$ & $2T^{4}+3T^{3}+2T^{2}+3T+1$ & $1$ & $3T^{5}+T^{3}+3T^{2}+2T+3$ & $S_{16}$\\
+$S_{16}$ & $4T+4$ & $2T^{4}+3T^{3}+2T^{2}+3T+1$ & $1$ & $4T^{5}+3T^{3}+4T^{2}+T+4$ & $S_{15}$\\
+$S_{17}$ & $T$ & $T^{4}+3T^{3}+2T^{2}+4T$ & $1$ & $4T^{5}+4T^{4}+T^{3}+3T^{2}+4T+2$ & $S_{7}$\\
+$S_{18}$ & $2T+2$ & $4T^{4}+T^{3}+2T^{2}+4$ & $1$ & $3T^{5}+2T^{3}+T^{2}+4T+2$ & $S_{4}$\\
+$S_{19}$ & $T+2$ & $T^{4}+3T^{2}+2$ & $1$ & $4T^{5}+T^{4}+4T^{3}+2T^{2}+T+1$ & $S_{2}$\\
+$S_{20}$ & $4T+4$ & $2T^{4}+3T^{3}+2T^{2}+4T+2$ & $1$ & $4T^{5}+3T^{3}+4T^{2}+T+3$ & $S_{15}$\\
+\end{longtable}
+
+\begin{longtable}{r|c|c|c}
+\caption{The $41$ pairs $(S,a)$ of $\mathcal P$, the word $\omega(S,a)$ and the state $\delta(S,a)$, for $B=B_1(2x)$.}\label{tab:pairs}\\
+ & $(S,a)$ & $\omega(S,a)$ & $\delta(S,a)$\\ \hline
+\endfirsthead
+ & $(S,a)$ & $\omega(S,a)$ & $\delta(S,a)$\\ \hline
+\endhead
+1 & $(S_{0},\,T+4)$ & $T+4,\ T+1,\ 2T+3,\ 3T+2,\ T+1$ & $S_{1}$\\
+2 & $(S_{1},\,T+1)$ & $3T+3,\ T+1,\ 3T+2,\ 2T+4,\ T+3$ & $S_{2}$\\
+3 & $(S_{2},\,2T+3)$ & $2T+2,\ T+4,\ 2T+1,\ T,\ 3T+3$ & $S_{3}$\\
+4 & $(S_{3},\,3T+2)$ & $T+1,\ 3T+3,\ T+1,\ 3T+3,\ T+1$ & $S_{4}$\\
+5 & $(S_{4},\,T+1)$ & $3T+3,\ T+1,\ 3T+3,\ T+1,\ 3T+3$ & $S_{5}$\\
+6 & $(S_{5},\,3T+3)$ & $T+1,\ 3T+3,\ T+1,\ 3T+3,\ T+1$ & $S_{4}$\\
+7 & $(S_{5},\,3T+2)$ & $T+1,\ 3T+3,\ T+2,\ 2T+2,\ T+1$ & $S_{6}$\\
+8 & $(S_{6},\,2T+4)$ & $2T+3,\ T+1,\ 2T+3,\ 3T+2,\ T+1$ & $S_{1}$\\
+9 & $(S_{1},\,T+3)$ & $3T+3,\ T+1,\ 3T+4,\ 2T,\ T+4$ & $S_{7}$\\
+10 & $(S_{7},\,2T+2)$ & $2T+2,\ T+3,\ 2T+4,\ 3T+2,\ T+1$ & $S_{8}$\\
+11 & $(S_{8},\,T+4)$ & $3T+3,\ T+1,\ 3T+4,\ 2T+1,\ T+1$ & $S_{9}$\\
+12 & $(S_{9},\,2T+1)$ & $2T+1,\ T+1,\ 2T+1,\ 3T+4,\ T+1$ & $S_{10}$\\
+13 & $(S_{10},\,T)$ & $3T+3,\ T+1,\ 3T+3,\ T+1,\ 3T+3$ & $S_{5}$\\
+14 & $(S_{4},\,T+2)$ & $3T+3,\ T+1,\ 3T+4,\ 2T,\ T+4$ & $S_{7}$\\
+15 & $(S_{8},\,T+1)$ & $3T+3,\ T+1,\ 3T+2,\ 2T+3,\ T+1$ & $S_{11}$\\
+16 & $(S_{11},\,2T+3)$ & $2T+3,\ T+1,\ 2T+3,\ 3T+2,\ T+1$ & $S_{1}$\\
+17 & $(S_{5},\,3T+4)$ & $T+1,\ 3T+3,\ T,\ 2T+2,\ T+1$ & $S_{12}$\\
+18 & $(S_{12},\,2T)$ & $2T+1,\ T+1,\ 2T+1,\ 3T+4,\ T+1$ & $S_{10}$\\
+19 & $(S_{10},\,T+4)$ & $3T+3,\ T+1,\ 3T+2,\ 2T+4,\ T+3$ & $S_{2}$\\
+20 & $(S_{2},\,2T+2)$ & $2T+2,\ T+4,\ 2T,\ 3T+4,\ T+1$ & $S_{13}$\\
+21 & $(S_{13},\,T+3)$ & $3T+3,\ T+1,\ 3T+2,\ 2T+3,\ T+1$ & $S_{11}$\\
+22 & $(S_{11},\,2T+4)$ & $2T+3,\ T+1,\ 2T+2,\ T+2,\ 3T+3$ & $S_{14}$\\
+23 & $(S_{14},\,3T+2)$ & $T+1,\ 3T+3,\ T+1,\ 3T+3,\ T+1$ & $S_{15}$\\
+24 & $(S_{15},\,T+1)$ & $3T+3,\ T+1,\ 3T+3,\ T+1,\ 3T+3$ & $S_{16}$\\
+25 & $(S_{16},\,3T+3)$ & $T+1,\ 3T+3,\ T+1,\ 3T+3,\ T+1$ & $S_{15}$\\
+26 & $(S_{16},\,3T+4)$ & $T+1,\ 3T+3,\ T+2,\ 2T+3,\ T+3$ & $S_{17}$\\
+27 & $(S_{17},\,2T+1)$ & $2T+2,\ T+4,\ 2T,\ 3T+4,\ T+1$ & $S_{13}$\\
+28 & $(S_{13},\,T+1)$ & $3T+3,\ T+1,\ 3T+4,\ 2T+1,\ T+1$ & $S_{9}$\\
+29 & $(S_{10},\,T+1)$ & $3T+3,\ T+1,\ 3T+4,\ 2T,\ T+4$ & $S_{7}$\\
+30 & $(S_{7},\,2T+1)$ & $2T+2,\ T+3,\ 2T+3,\ T+2,\ 3T+3$ & $S_{18}$\\
+31 & $(S_{18},\,3T+4)$ & $T+1,\ 3T+3,\ T+1,\ 3T+3,\ T+1$ & $S_{4}$\\
+32 & $(S_{16},\,3T+2)$ & $T+1,\ 3T+3,\ T,\ 2T+1,\ T+4$ & $S_{19}$\\
+33 & $(S_{19},\,2T+3)$ & $2T+2,\ T+3,\ 2T+4,\ 3T+2,\ T+1$ & $S_{8}$\\
+34 & $(S_{4},\,T)$ & $3T+3,\ T+1,\ 3T+2,\ 2T+4,\ T+3$ & $S_{2}$\\
+35 & $(S_{9},\,2T)$ & $2T+1,\ T+1,\ 2T+2,\ T,\ 3T+3$ & $S_{20}$\\
+36 & $(S_{20},\,3T+4)$ & $T+1,\ 3T+3,\ T+1,\ 3T+3,\ T+1$ & $S_{15}$\\
+37 & $(S_{13},\,T+2)$ & $3T+3,\ T+1,\ 3T+3,\ T+1,\ 3T+3$ & $S_{16}$\\
+38 & $(S_{15},\,T+2)$ & $3T+3,\ T+1,\ 3T+2,\ 2T+3,\ T+1$ & $S_{11}$\\
+39 & $(S_{1},\,T+2)$ & $3T+3,\ T+1,\ 3T+3,\ T+1,\ 3T+3$ & $S_{5}$\\
+40 & $(S_{15},\,T)$ & $3T+3,\ T+1,\ 3T+4,\ 2T+1,\ T+1$ & $S_{9}$\\
+41 & $(S_{8},\,T)$ & $3T+3,\ T+1,\ 3T+3,\ T+1,\ 3T+3$ & $S_{16}$\\
+\end{longtable}
+}
+
+\begin{thebibliography}{99}
+\bibitem{AS03} J.-P. Allouche and J. Shallit, \emph{Automatic sequences. Theory, applications, generalizations}, Cambridge
+  University Press, Cambridge, 2003.
+\bibitem{Bad19a} D. Badziahin, \emph{Continued fractions of certain Mahler functions}, Acta Arith. \textbf{188} (2019), no.~1, 53--81.
+\bibitem{BE22} D. Badziahin and C. Eggins, \emph{Badly approximable infinite products of quadratic polynomials},
+  \texttt{arXiv:2211.05915}, 2022.
+\bibitem{BS76} L. E. Baum and M. M. Sweet, \emph{Continued fractions of algebraic power series in characteristic~$2$}, Ann. of
+  Math. (2) \textbf{103} (1976), no.~3, 593--610.
+\bibitem{BL06} A. Bluher and A. Lasjaunias, \emph{Hyperquadratic power series of degree four}, Acta Arith. \textbf{124} (2006),
+  no.~3, 257--268.
+\bibitem{BH24} Y. Bugeaud and G.-N. Han, \emph{Explicit continued fraction expansion of a rational root of $1+x^{-1}$ over
+  $\F_p$}, Mathematika \textbf{70} (2024), no.~4, Paper No.~e12271.
+\bibitem{BHWY} Y. Bugeaud, G.-N. Han, Z.-Y. Wen and J.-Y. Yao, \emph{Hankel determinants, Pad\'e approximations, and
+  irrationality exponents}, Int. Math. Res. Not. IMRN (2016), no.~5, 1467--1496.
+\bibitem{Cob72} A. Cobham, \emph{Uniform tag sequences}, Math. Systems Theory \textbf{6} (1972), 164--192.
+\bibitem{Han16} G.-N. Han, \emph{Hankel continued fraction and its applications}, Adv. Math. \textbf{303} (2016), 295--321.
+\bibitem{HanStern} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Stern's diatomic sequence}, preprint,
+  \texttt{arXiv:2612.26228}, 2026.
+\bibitem{HanMahler} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Mahler products}, preprint, 2026, 269~pp.
+\bibitem{Lang} S. Lang, \emph{Algebra}, revised third edition, Graduate Texts in Mathematics \textbf{211}, Springer, New York, 2002.
+\bibitem{Las00} A. Lasjaunias, \emph{A survey of Diophantine approximation in fields of power series}, Monatsh. Math.
+  \textbf{130} (2000), no.~3, 211--229.
+\bibitem{Las08} A. Lasjaunias, \emph{Continued fractions for hyperquadratic power series over a finite field}, Finite Fields
+  Appl. \textbf{14} (2008), no.~2, 329--350.
+\bibitem{LR02} A. Lasjaunias and J.-J. Ruch, \emph{Flat power series over a finite field}, J. Number Theory \textbf{95} (2002),
+  no.~2, 268--288.
+\bibitem{LY15} A. Lasjaunias and J.-Y. Yao, \emph{Hyperquadratic continued fractions in odd characteristic with partial quotients
+  of degree one}, J. Number Theory \textbf{149} (2015), 259--284.
+\bibitem{LY16} A. Lasjaunias and J.-Y. Yao, \emph{Hyperquadratic continued fractions and automatic sequences}, Finite Fields Appl.
+  \textbf{40} (2016), 46--60.
+\bibitem{MR86} W. H. Mills and D. P. Robbins, \emph{Continued fractions for certain algebraic power series}, J. Number Theory
+  \textbf{23} (1986), no.~3, 388--404.
+\bibitem{Sch00} W. M. Schmidt, \emph{On continued fractions and Diophantine approximation in power series fields}, Acta Arith.
+  \textbf{95} (2000), no.~2, 139--166.
+\bibitem{Tha04} D. S. Thakur, \emph{Function field arithmetic}, World Scientific, River Edge, NJ, 2004.
+\end{thebibliography}
+
+\end{document}
